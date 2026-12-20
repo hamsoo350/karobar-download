@@ -177,14 +177,16 @@
     update();
   }
   // Colour worlds: the pictures of a program that the app can show in several looks move through them together,
-  // with a slow cross-fade, as if the shop had just picked another colour. Only pictures on screen fade (the others
+  // with a quick, soft cross-fade, as if the shop had just picked another colour. Only pictures on screen fade (the others
   // change while nobody sees them, and load only when they come near), the next look is fully decoded before it
   // shows, and nothing moves for visitors who ask for less motion or save data. Without this script every picture
   // simply stays in its first look.
   var looking = [].slice.call(document.querySelectorAll('img[data-looks]'));
   var saveData = navigator.connection && navigator.connection.saveData;
   if (looking.length && !reduce && !saveData && 'IntersectionObserver' in window && 'Promise' in window) {
-    var HOLD = 4200, FADE = 2000;
+    // A new colour about every 3 seconds: HOLD is how long a look stays, FADE how long the change takes.
+    // FADE must be the same time as --look-fade in site.css.
+    var HOLD = 2000, FADE = 900;
     // NAME-960.webp → NAME-LOOK-960.webp (the first look keeps the plain name)
     var toLook = function (url, look) { return look ? url.replace(/-(\d+)\.webp$/, '-' + look + '-$1.webp') : url; };
     var srcsetFor = function (set, look) {
@@ -248,7 +250,7 @@
       });
     };
     var start = function () { setInterval(step, HOLD + FADE); };
-    if (document.readyState === 'complete') setTimeout(start, 1500);
-    else window.addEventListener('load', function () { setTimeout(start, 1500); });
+    if (document.readyState === 'complete') setTimeout(start, 800);
+    else window.addEventListener('load', function () { setTimeout(start, 800); });
   }
 })();
