@@ -494,3 +494,35 @@ details.how[open]::details-content { block-size: auto; }
   .file > .btn { width: 100%; max-width: 22rem; min-width: 0; }
   .file > .fname { flex-basis: 100%; }
 }
+
+/* ---- Produktfarben: Karobar Lavendel, Dastarkhan Koralle (nur Akzente) ----
+   Schrift bleibt schwarz auf hell oder weiß auf dunkel. Die Farbe steht auf den Knöpfen,
+   in den Linien und auf den Produktseiten im Kopf. Das Grün der Seite bleibt sonst. */
+.ledger.kb .ledger-head { border-block-end-color: #7542AD; }
+.ledger.dk .ledger-head { border-block-end-color: #B83E25; }
+.ledger.kb .ledger-rows .n { color: #7542AD; }
+.ledger.dk .ledger-rows .n { color: #B83E25; }
+.ledger.kb .chips li { background: #F5F0FC; border-color: #D6BFF3; color: #2A1545; }
+.ledger.dk .chips li { background: #FFF2EE; border-color: #FDA58F; color: #3B1208; }
+.ledger.kb .btn.primary { background: #7542AD; }
+.ledger.kb .btn.primary:hover { background: #633A96; }
+.ledger.dk .btn.primary { background: #8A2A17; }
+.ledger.dk .btn.primary:hover { background: #7F2615; }
+body.p-kb .hero, body.p-kb .sec.green { background: #3E2466; }
+body.p-kb .hero .lead { color: #E9DDF9; }
+body.p-kb .hero .ver { color: #D6BFF3; }
+body.p-kb .row-head .ic { color: #7542AD; }
+body.p-kb .btn.primary { background: #7542AD; }
+body.p-kb .btn.primary:hover { background: #633A96; }
+body.p-dk .hero, body.p-dk .sec.green { background: #6E2414; }
+body.p-dk .hero .lead { color: #FFD9CF; }
+body.p-dk .hero .ver { color: #FDA58F; }
+body.p-dk .row-head .ic { color: #B83E25; }
+body.p-dk .btn.primary { background: #8A2A17; }
+body.p-dk .btn.primary:hover { background: #7F2615; }
+/* Der Schreibtisch unter den Geräten im Kopf der Produktseite: der dunklere Ton der Farbe. */
+body.p-kb .stage { background: linear-gradient(to bottom, transparent 0 calc(100% - var(--desk)), #2D1A4E calc(100% - var(--desk))); }
+body.p-dk .stage { background: linear-gradient(to bottom, transparent 0 calc(100% - var(--desk)), #3B1208 calc(100% - var(--desk))); }
+/* Der Android-Platzhalter (noch nicht verfügbar) bleibt gedämpft, auch in der Produktfarbe. */
+body.p-kb .btn.primary.is-soon { background: #5E4A78; }
+body.p-dk .btn.primary.is-soon { background: #6B3A30; }
