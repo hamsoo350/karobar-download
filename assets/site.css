@@ -112,10 +112,10 @@ code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; 
 @media (max-width: 920px) {
   .top-in { flex-wrap: wrap; min-height: 0; padding-block: 12px 0; }
   .lang-menu { margin-inline-start: auto; }
-  .nav { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; padding: 4px 4px 8px; margin-inline: -4px; width: calc(100% + 8px); border-top: 1px solid rgba(255, 255, 255, 0.1); gap: 6px 14px; overscroll-behavior-x: contain; }
+  .nav { order: 3; width: 100%; margin: 0; flex-wrap: wrap; overflow: visible; scrollbar-width: none; padding: 4px 4px 8px; margin-inline: -4px; width: calc(100% + 8px); border-top: 1px solid rgba(255, 255, 255, 0.1); gap: 6px 14px; overscroll-behavior-x: contain; }
   /* more links than fit: the row fades out at its end, so it is clear that it scrolls (site.js sets .more) */
-  .nav.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
-  [dir='rtl'] .nav.more { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+  .nav.more { -webkit-mask-image: none; mask-image: none; }
+  [dir='rtl'] .nav.more { -webkit-mask-image: none; mask-image: none; }
   .nav::-webkit-scrollbar { display: none; }
 }
 
@@ -486,3 +486,11 @@ details.how[open]::details-content { block-size: auto; }
 .lk > .lk-b.on { opacity: 1; }
 .lk > .lk-b.snap { transition: none; }
 @media (prefers-reduced-motion: reduce) { .lk > .lk-b { transition: none; } }
+
+/* downloads: equal button widths; on phones the file name and the note sit under the button */
+.file > .btn { min-width: 18rem; }
+.file > .dl-soon { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 760px) {
+  .file > .btn { width: 100%; max-width: 22rem; min-width: 0; }
+  .file > .fname { flex-basis: 100%; }
+}
