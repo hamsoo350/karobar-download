@@ -24,7 +24,7 @@
     note.querySelector('a').addEventListener('click', hideNote);
     document.addEventListener('click', function (e) {
       var link = e.target.closest && e.target.closest('a[href]');
-      if (!link || !/\/releases\/(latest\/)?download\//.test(link.getAttribute('href'))) return;
+      if (e.defaultPrevented || !link || !/\/releases\/(latest\/)?download\//.test(link.getAttribute('href'))) return;
       clearTimeout(noteTimer);
       note.hidden = false;
       requestAnimationFrame(function () { note.classList.add('show'); });
@@ -64,6 +64,21 @@
     });
     var row = document.querySelector('.row[data-os="' + os + '"]');
     if (row) row.classList.add('is-yours');
+  }
+
+  // On a phone or tablet the Windows and Mac files are of no use (they cannot run there, and a 200 MB download is
+  // lost). Their buttons then open a short note instead: download it on the computer. The PDF guides still open.
+  var pcDlg = document.querySelector('[data-pc-dlg]');
+  var touchOnly = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (pcDlg && touchOnly && typeof pcDlg.showModal === 'function') {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || !/^https:\/\/github\.com\/[^?#]+\/releases\/[^?#]*download\/[^?#]+\.(exe|dmg|zip)$/i.test(a.getAttribute('href'))) return;
+      e.preventDefault();
+      pcDlg.showModal();
+    }, true);
+    pcDlg.querySelector('[data-pc-x]').addEventListener('click', function () { pcDlg.close(); });
+    pcDlg.addEventListener('click', function (e) { if (e.target === pcDlg) pcDlg.close(); });
   }
 
   // Google Play: on an Android device the button opens the store; on a computer it shows a QR code to scan with
