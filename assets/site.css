@@ -326,6 +326,13 @@ code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; 
 .docs .copy { margin-inline-start: auto; }
 .sha-help { margin-block-start: 1rem; color: var(--muted); font-size: 0.92rem; text-align: center; }
 .sha-help + .sha-help { margin-block-start: 0.3rem; }
+.sha-more { flex-basis: 100%; }
+.sha-more summary { display: inline-flex; align-items: center; min-height: 36px; cursor: pointer; list-style: none; color: var(--green); font-size: 0.9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.sha-more summary::-webkit-details-marker { display: none; }
+.sha-more .sha { margin-block-start: 6px; }
+.experts-in { padding: 0 18px 18px; color: var(--muted); font-size: 0.95rem; }
+.experts-in p + p { margin-block-start: 0.5rem; }
+.experts-in a { color: var(--green); }
 @media (max-width: 760px) { .row { grid-template-columns: minmax(0, 1fr); padding-inline: 6px; } }
 
 /* from trial to licence */
