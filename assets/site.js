@@ -4,7 +4,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Remember the language the visitor chose.
-  document.querySelectorAll('.lang-list a[data-lang]').forEach(function (a) {
+  document.querySelectorAll('.lang-list a[data-lang], .foot-lang a[data-lang]').forEach(function (a) {
     a.addEventListener('click', function () {
       try { localStorage.setItem('site-lang', a.getAttribute('data-lang')); } catch (e) {}
     });
