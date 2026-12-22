@@ -141,12 +141,7 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  // Staggered children get their order.
-  document.querySelectorAll('.tags li, .steps li, .shot').forEach(function (el) {
-    el.style.setProperty('--i', Array.prototype.indexOf.call(el.parentNode.children, el));
-  });
-
-  // Reveal once, when an item comes into view.
+  // Pictures brighten once, a little before they come into view.
   var items = document.querySelectorAll('[data-reveal]');
   if (!('IntersectionObserver' in window) || reduce) {
     items.forEach(function (el) { el.classList.add('in'); });
@@ -155,7 +150,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px 6% 0px', threshold: 0 });
     items.forEach(function (el) { io.observe(el); });
   }
 
@@ -192,18 +187,19 @@
     update();
   }
   // Colour worlds: the pictures of a program that the app can show in several looks move through them together,
-  // with a quick, soft cross-fade, as if the shop had just picked another colour. Only pictures on screen fade (the others
-  // change while nobody sees them, and load only when they come near), the next look is fully decoded before it
-  // shows, and nothing moves for visitors who ask for less motion or save data. Without this script every picture
-  // simply stays in its first look.
+  // with a slow, soft cross-fade, as if the shop had just picked another colour; the light of the room around the
+  // first picture follows (--room in site.css). Kept light on purpose: only pictures that are really on screen load
+  // the next look, everything else keeps the picture it has (so nothing is ever empty when it comes back into view),
+  // the next look is fully decoded before it shows, and nothing moves for visitors who ask for less motion, save
+  // data or have a slow connection. Without this script every picture simply stays in its first look.
   var looking = [].slice.call(document.querySelectorAll('img[data-looks]'));
-  var saveData = navigator.connection && navigator.connection.saveData;
-  if (looking.length && !reduce && !saveData && 'IntersectionObserver' in window && 'Promise' in window) {
-    // A new colour about every 3 seconds: HOLD is how long a look stays, FADE how long the change takes.
-    // FADE must be the same time as --look-fade in site.css.
-    var HOLD = 2000, FADE = 900;
+  var net = navigator.connection || {};
+  var slow = net.saveData || /2g|3g/.test(net.effectiveType || '') || (net.downlink && net.downlink < 1.2);
+  if (looking.length && !reduce && !slow && 'IntersectionObserver' in window && 'Promise' in window) {
+    // HOLD is how long a look stays, FADE how long the change takes. FADE must be the same time as --look-fade in site.css.
+    var HOLD = 2800, FADE = 1400;
     // NAME-960.webp → NAME-LOOK-960.webp (the first look keeps the plain name)
-    var toLook = function (url, look) { return look ? url.replace(/-(\d+)\.webp$/, '-' + look + '-$1.webp') : url; };
+    var toLook = function (url, look) { return look ? url.replace(/-(\d+)\.(webp|avif)$/, '-' + look + '-$1.$2') : url; };
     var srcsetFor = function (set, look) {
       return set.split(',').map(function (c) { var p = c.trim().split(/\s+/); p[0] = toLook(p[0], look); return p.join(' '); }).join(', ');
     };
@@ -213,55 +209,78 @@
       return wait.then(function () { return img.decode ? img.decode().catch(function () {}) : null; });
     };
     var pics = looking.map(function (img) {
+      var pic = { img: img, layers: [], front: 0, on: 0, seen: false, room: img.closest('.counter') };
+      // each program has its own colour worlds; all pictures take a step at the same moment
+      pic.looks = [''].concat(img.getAttribute('data-looks').split(/\s+/).filter(function (x) { return /^[a-z0-9-]+$/.test(x); }));
+      return pic;
+    });
+    // The two layers are made when a picture is needed for the first time. They use the same kind of file
+    // (AVIF, or WebP in older browsers) that the browser has chosen for the picture itself.
+    var dress = function (pic) {
+      var img = pic.img;
+      var source = img.parentNode.nodeName === 'PICTURE' ? img.parentNode.querySelector('source') : null;
+      var from = source && /\.avif$/.test(img.currentSrc) ? source : img;
+      pic.set = from.getAttribute('srcset') || img.getAttribute('src') + ' ' + img.getAttribute('width') + 'w';
+      var sizes = from.getAttribute('sizes') || img.getAttribute('sizes');
+      var frame = source ? img.parentNode : img;
       var box = document.createElement('span');
       box.className = 'lk';
-      img.parentNode.insertBefore(box, img);
-      box.appendChild(img);
-      var twin = document.createElement('img');
-      twin.className = 'lk-b';
-      twin.alt = '';
-      twin.setAttribute('aria-hidden', 'true');
-      twin.decoding = 'async';
-      ['width', 'height', 'sizes'].forEach(function (a) { if (img.hasAttribute(a)) twin.setAttribute(a, img.getAttribute(a)); });
-      box.appendChild(twin);
-      // each program has its own colour worlds; all pictures take a step at the same moment
-      var looks = [''].concat(img.getAttribute('data-looks').split(/\s+/).filter(function (x) { return /^[a-z0-9-]+$/.test(x); }));
-      return { img: img, twin: twin, src: img.getAttribute('src'), set: img.getAttribute('srcset'), looks: looks, seen: false };
-    });
+      frame.parentNode.insertBefore(box, frame);
+      box.appendChild(frame);
+      for (var n = 0; n < 2; n++) {
+        var layer = document.createElement('img');
+        layer.className = 'lk-b';
+        layer.alt = '';
+        layer.setAttribute('aria-hidden', 'true');
+        layer.decoding = 'async';
+        ['width', 'height'].forEach(function (a) { if (img.hasAttribute(a)) layer.setAttribute(a, img.getAttribute(a)); });
+        if (sizes) layer.sizes = sizes;
+        box.appendChild(layer);
+        pic.layers.push(layer);
+      }
+    };
     var setLook = function (el, pic, look) {
-      if (pic.set) el.srcset = srcsetFor(pic.set, look);
-      el.src = toLook(pic.src, look);
+      var set = srcsetFor(pic.set, look);
+      el.srcset = set;
+      el.src = set.split(/\s/)[0];
     };
     var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { pics.forEach(function (pic) { if (pic.img === e.target) pic.seen = e.isIntersecting; }); });
-    }, { rootMargin: '120px 0px' });
+      entries.forEach(function (e) { pics.forEach(function (pic) { if (pic.img === e.target) pic.seen = e.isIntersecting && e.intersectionRatio > 0.2; }); });
+    }, { threshold: [0, 0.2, 0.21] });
     pics.forEach(function (pic) { seen.observe(pic.img); });
 
     var at = 0, busy = false;
     var step = function () {
       if (busy || document.hidden) return;
-      busy = true;
       var next = at + 1;
-      var lookOf = function (pic) { return pic.looks[next % pic.looks.length]; };
-      var shown = pics.filter(function (pic) { return pic.seen; });
-      // pictures out of view take the new look without a fade
-      pics.forEach(function (pic) { if (!pic.seen) setLook(pic.img, pic, lookOf(pic)); });
-      shown.forEach(function (pic) { setLook(pic.twin, pic, lookOf(pic)); });
-      var ready = Promise.all(shown.map(function (pic) { return decoded(pic.twin); }));
+      var shown = pics.filter(function (pic) { return pic.seen && pic.img.complete && pic.img.naturalWidth; });
+      if (!shown.length) return;
+      busy = true;
+      shown.forEach(function (pic) {
+        if (!pic.layers.length) dress(pic);
+        pic.front = 1 - pic.front;
+        setLook(pic.layers[pic.front], pic, pic.looks[next % pic.looks.length]);
+      });
+      var ready = Promise.all(shown.map(function (pic) { return decoded(pic.layers[pic.front]); }));
       var late = new Promise(function (ok) { setTimeout(ok, 6000); });
       Promise.race([ready, late]).then(function () {
-        shown.forEach(function (pic) { pic.twin.classList.add('on'); });
-        setTimeout(function () {
-          // the picture under it takes the same look; then the cover goes away without a fade
-          Promise.all(shown.map(function (pic) { setLook(pic.img, pic, lookOf(pic)); return decoded(pic.img); })).then(function () {
-            shown.forEach(function (pic) { pic.twin.classList.add('snap'); pic.twin.classList.remove('on'); });
+        requestAnimationFrame(function () {
+          shown.forEach(function (pic) {
+            var front = pic.layers[pic.front], back = pic.layers[1 - pic.front];
+            back.classList.remove('top');
+            front.classList.add('top', 'on');
+            if (pic.room) pic.room.setAttribute('data-room', next % pic.looks.length);
+          });
+          setTimeout(function () {
+            // the layer underneath is covered now: it goes without a fade and waits for the next look
+            shown.forEach(function (pic) { var back = pic.layers[1 - pic.front]; back.classList.add('snap'); back.classList.remove('on'); });
             requestAnimationFrame(function () { requestAnimationFrame(function () {
-              shown.forEach(function (pic) { pic.twin.classList.remove('snap'); });
+              shown.forEach(function (pic) { pic.layers[1 - pic.front].classList.remove('snap'); });
               at = next;
               busy = false;
             }); });
-          });
-        }, FADE + 80);
+          }, FADE + 80);
+        });
       });
     };
     var start = function () { setInterval(step, HOLD + FADE); };
