@@ -3,6 +3,15 @@
   var root = document.documentElement;
   root.classList.add('js');
 
+  // Phone or computer? A phone or tablet is shown the phone apps, a computer the programs for Windows and Mac (.on-phone,
+  // .on-pc in site.css). Tablets like to call themselves computers: an iPad says Mac, an Android tablet says Linux.
+  var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
+  var sys = /Android/i.test(ua) || (/X11; Linux/i.test(ua) && touch && window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 'android'
+    : /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && touch) ? 'iphone'
+    : /Macintosh/i.test(ua) ? 'mac' : /Windows/i.test(ua) ? 'windows' : 'other';
+  root.setAttribute('data-sys', sys);
+  root.classList.add(sys === 'android' || sys === 'iphone' ? 'on-phone' : 'on-pc');
+
   // The site is never shown inside another site's frame: a fake page could lay its own buttons over ours.
   // (Only the preview build, marked data-embed, may be framed.)
   var framed = false;
@@ -24,6 +33,6 @@
     // Only a language this site has; anything else in storage is ignored.
     if (!/^(fa|ps|en|de)$/.test(pick) || pick === root.getAttribute('data-l')) return;
     var link = document.querySelector('link[rel="alternate"][hreflang^="' + pick + '"]');
-    if (link && /^https?:\/\//.test(link.href)) location.replace(link.href);
+    if (link && /^https?:\/\//.test(link.href)) location.replace(link.href + (/^#[a-z-]+$/.test(location.hash) ? location.hash : ''));
   } catch (e) {}
 })();

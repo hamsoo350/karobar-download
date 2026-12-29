@@ -26,8 +26,8 @@
 <link rel="icon" href="../assets/img/brand/hamsoo-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/brand/hamsoo-180.png">
 <link rel="preload" href="../assets/fonts/naskh.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261229a">
-<script src="../assets/head.js"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261229b">
+<script src="../assets/head.js?v=20261229b"></script>
 </head>
 <body class="p-dk">
 <a class="skip" href="#main">رفتن به متن</a>
@@ -58,10 +58,8 @@
 </div>
 <div class="hero-side">
 <p class="lead">سفارش، آشپزخانه، میزها، اتاق‌ها و تالار در یک برنامه. یک کمپیوتر صندوق است و تبلت‌ها و موبایل‌ها از طریق وای‌فای به آن وصل می‌شوند – بدون انترنت.</p>
-<div class="actions">
-<a class="btn light" href="#download" data-dl data-href-windows="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-Setup.exe" data-label-windows="دانلود برای ویندوز" data-href-android="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-POS.apk" data-label-android="دانلود برای اندروید" data-href-mac="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-mac-apple.dmg" data-label-mac="دانلود برای مک"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>دانلود</span></a>
-
-</div>
+<div class="oses" role="group" aria-label="دانلود"><a class="os on-c" data-os="windows" href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-Setup.exe" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg><b>ویندوز</b><small>دانلود</small></a><a class="os on-c" data-os="mac" href="#mac"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><b>مک</b><small>دانلود</small></a><a class="os" data-os="android" href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-POS.apk" data-app="dastarkhan-pos" data-title="صندوق دسترخوان برای اندروید" data-page="https://hamsoo.tech/dastarkhan/#download" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="1.8"/><path d="M6 17.6h12"/><circle cx="12" cy="4.9" r=".9" fill="currentColor" stroke="none"/><path d="M9.7 18.75v2.1L7.9 19.8zM14.5 18.95h1.7v1.7h-1.7z" fill="currentColor" stroke="none"/><circle cx="12" cy="19.8" r=".95" fill="currentColor" stroke="none"/></svg><b>اندروید</b><small>دانلود</small><svg class="ic os-qr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM20 14v1M14 20h1"/></svg></a><a class="os" data-os="iphone" href="#download" data-app="dastarkhan-pos" data-title="صندوق دسترخوان برای آیفون" data-soon="اپ آیفون و آیپد به‌زودی در App Store می‌آید. تا آن وقت کد «وصل کردن دستگاه جدید» را با کمرهٔ آیفون اسکن کنید؛ صندوق در Safari باز می‌شود."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.8" y="1.8" width="12.4" height="20.4" rx="3.8"/><path d="M10.4 5h3.2" stroke-width="2.4"/><path d="M9.8 19.7h4.4"/></svg><b>آیفون</b><small>به‌زودی</small><svg class="ic os-qr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM20 14v1M14 20h1"/></svg></a></div>
+<p class="os-note on-p">صندوق اصلی روی کمپیوتر ویندوز یا مک کار می‌کند. آن را در کمپیوتر از <bdi>hamsoo.tech</bdi> دانلود کنید.</p>
 <ul class="chips on-green"><li>۴ نوع کار</li><li>بدون انترنت</li><li>۱۴ روز رایگان</li></ul>
 <p class="ver">نسخه <bdi>2.14.0</bdi></p>
 </div>
@@ -88,7 +86,7 @@
 <div class="guest-tx" data-reveal>
 <h2 class="h2">اپ برای مهمانان شما</h2>
 <p class="intro">مهمانان شما با اپ دسترخوان از رستورانت شما غذا سفارش می‌دهند، در هوتل و مهمانخانه اتاق رزرو می‌کنند و تالار عروسی درخواست می‌کنند – به دری، پشتو و انگلیسی، بدون ثبت‌نام. برای این کار در صندوق بخش «سفارش آنلاین» را روشن کنید.</p>
-<div class="guest-dl"><a class="btn primary" href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-App.apk" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>دانلود</span></a><p class="fname"><bdi>Dastarkhan-App.apk</bdi> <span class="fsize">۲۷ مگابایت</span></p><p class="fname">برای موبایل اندروید. آیفون و گوگل پلی: به‌زودی</p><p class="guest-name"><bdi>دسترخوان – غذا و هوتل</bdi></p></div>
+<div class="guest-dl"><p class="guest-name"><bdi>دسترخوان – غذا و هوتل</bdi></p><div class="oses" role="group" aria-label="دانلود"><a class="os" data-os="android" href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-App.apk" data-app="dastarkhan" data-title="اپ مهمانان دسترخوان برای اندروید" data-page="https://hamsoo.tech/dastarkhan/#guest-app" data-steps="" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="1.8"/><path d="M6 17.6h12"/><circle cx="12" cy="4.9" r=".9" fill="currentColor" stroke="none"/><path d="M9.7 18.75v2.1L7.9 19.8zM14.5 18.95h1.7v1.7h-1.7z" fill="currentColor" stroke="none"/><circle cx="12" cy="19.8" r=".95" fill="currentColor" stroke="none"/></svg><b>اندروید</b><small>دانلود</small><svg class="ic os-qr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM20 14v1M14 20h1"/></svg></a><a class="os" data-os="iphone" href="#guest-app" data-app="dastarkhan" data-title="اپ مهمانان دسترخوان برای آیفون" data-soon="اپ آیفون به‌زودی در App Store می‌آید."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.8" y="1.8" width="12.4" height="20.4" rx="3.8"/><path d="M10.4 5h3.2" stroke-width="2.4"/><path d="M9.8 19.7h4.4"/></svg><b>آیفون</b><small>به‌زودی</small><svg class="ic os-qr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM20 14v1M14 20h1"/></svg></a></div><p class="os-file on-p" data-live="dastarkhan" hidden>Google Play ندارید؟ <a href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-App.apk" data-steps="" rel="noopener noreferrer">فایل را دانلود کنید</a></p><p class="fname on-p"><bdi>Dastarkhan-App.apk</bdi> <span class="fsize">۲۷ مگابایت</span></p></div>
 </div>
 <div class="guest-phones" data-reveal><div class="gp gp-side"><picture><source type="image/avif" srcset="../assets/img/screens/fa/ka-menu-480.avif"><img src="../assets/img/screens/fa/ka-menu-480.webp" width="480" height="1039" alt="" loading="lazy" decoding="async" data-looks="rose-light classic-light lapis-dark emerald-dark rose-dark"></picture></div><div class="gp gp-mid"><picture><source type="image/avif" srcset="../assets/img/screens/fa/ka-home-480.avif"><img src="../assets/img/screens/fa/ka-home-480.webp" width="480" height="1039" alt="دسترخوان – غذا و هوتل" loading="lazy" decoding="async" data-looks="rose-light classic-light lapis-dark emerald-dark rose-dark"></picture></div><div class="gp gp-side"><picture><source type="image/avif" srcset="../assets/img/screens/fa/ka-hotels-480.avif"><img src="../assets/img/screens/fa/ka-hotels-480.webp" width="480" height="1039" alt="" loading="lazy" decoding="async" data-looks="rose-light classic-light lapis-dark emerald-dark rose-dark"></picture></div></div>
 </div>
@@ -97,14 +95,14 @@
 <div class="wrap">
 <h2 class="h2">کمپیوتر اصلی و تبلت‌ها</h2>
 <p class="intro">صندوق را روی یک کمپیوتر ویندوز یا مک نصب کنید. تبلت و موبایل از مرورگر خود استفاده می‌کنند: آیفون و آیپد با <bdi>Safari</bdi>، اندروید با <bdi>Chrome</bdi>. برای اندروید اپ صندوق هم است؛ آن را در پایین دانلود کنید.</p>
-<ul class="rows"><li class="row" data-os="windows" data-reveal>
+<ul class="rows"><li class="row on-c" data-os="windows" data-reveal>
 <div class="row-head"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg><div><h3>ویندوز <span class="for-you">برای دستگاه شما</span></h3><p>کمپیوتر اصلی: ویندوز ۱۰ یا ۱۱، ۶۴ بیت.</p></div></div>
 <div class="files"><div class="file">
 <a class="btn primary" href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-Setup.exe" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>دانلود</span></a>
 <p class="fname"><bdi>Dastarkhan-Setup.exe</bdi> <span class="fsize">۱۷۹ مگابایت</span></p>
 <details class="sha-more"><summary>نمایش کد بررسی (SHA-256)</summary><p class="sha"><span class="sha-k">SHA-256</span><code dir="ltr">21a82b32e3249943a5a5f6a24a5006efe0929dc0f0c64fefa9b858973c8e7ec8</code><button type="button" class="copy" data-copy="21a82b32e3249943a5a5f6a24a5006efe0929dc0f0c64fefa9b858973c8e7ec8" data-done="کاپی شد"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><span>کاپی</span></button></p></details>
 </div></div>
-</li><li class="row" data-os="mac" data-reveal>
+</li><li class="row on-c" id="mac" data-os="mac" data-reveal>
 <div class="row-head"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><div><h3>مک <span class="for-you">برای دستگاه شما</span></h3><p>کمپیوتر اصلی: <bdi>macOS 13</bdi> یا جدیدتر، <bdi>Apple Silicon</bdi> و <bdi>Intel</bdi>.</p></div></div>
 <div class="files"><div class="file">
 <a class="btn primary" href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-mac-apple.dmg" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>چیپ اپل (M1–M4)</span></a>
@@ -115,14 +113,14 @@
 <p class="fname"><bdi>Dastarkhan-mac-intel.dmg</bdi> <span class="fsize">۱۸۸ مگابایت</span></p>
 <details class="sha-more"><summary>نمایش کد بررسی (SHA-256)</summary><p class="sha"><span class="sha-k">SHA-256</span><code dir="ltr">15dd1e0e3aba444b687c7973c70def70b549e3e736e7b1348fd82ddbabe10d58</code><button type="button" class="copy" data-copy="15dd1e0e3aba444b687c7973c70def70b549e3e736e7b1348fd82ddbabe10d58" data-done="کاپی شد"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><span>کاپی</span></button></p></details>
 </div></div>
-</li><li class="row" data-os="android" data-reveal><div class="row-head"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><div><h3>Android <span class="for-you">برای دستگاه شما</span></h3><p>تبلت و موبایل</p></div></div><div class="files"><div class="file">
-<a class="btn primary" href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-POS.apk" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>دانلود</span></a>
-<p class="fname"><bdi>Dastarkhan-POS.apk</bdi> <span class="fsize">۵۶۱ کیلوبایت</span></p>
+</li><li class="row" data-os="phone" data-reveal><div class="row-head"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="1.8"/><path d="M6 17.6h12"/><circle cx="12" cy="4.9" r=".9" fill="currentColor" stroke="none"/><path d="M9.7 18.75v2.1L7.9 19.8zM14.5 18.95h1.7v1.7h-1.7z" fill="currentColor" stroke="none"/><circle cx="12" cy="19.8" r=".95" fill="currentColor" stroke="none"/></svg><div><h3>موبایل و تبلت</h3><p class="on-c">روی اندروید یا آیفون کلیک کنید و کد را با موبایل اسکن کنید.</p></div></div><div class="files"><div class="oses" role="group" aria-label="دانلود"><a class="os" data-os="android" href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-POS.apk" data-app="dastarkhan-pos" data-title="صندوق دسترخوان برای اندروید" data-page="https://hamsoo.tech/dastarkhan/#download" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="1.8"/><path d="M6 17.6h12"/><circle cx="12" cy="4.9" r=".9" fill="currentColor" stroke="none"/><path d="M9.7 18.75v2.1L7.9 19.8zM14.5 18.95h1.7v1.7h-1.7z" fill="currentColor" stroke="none"/><circle cx="12" cy="19.8" r=".95" fill="currentColor" stroke="none"/></svg><b>اندروید</b><small>دانلود</small><svg class="ic os-qr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM20 14v1M14 20h1"/></svg></a><a class="os" data-os="iphone" href="#download" data-app="dastarkhan-pos" data-title="صندوق دسترخوان برای آیفون" data-soon="اپ آیفون و آیپد به‌زودی در App Store می‌آید. تا آن وقت کد «وصل کردن دستگاه جدید» را با کمرهٔ آیفون اسکن کنید؛ صندوق در Safari باز می‌شود."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.8" y="1.8" width="12.4" height="20.4" rx="3.8"/><path d="M10.4 5h3.2" stroke-width="2.4"/><path d="M9.8 19.7h4.4"/></svg><b>آیفون</b><small>به‌زودی</small><svg class="ic os-qr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM20 14v1M14 20h1"/></svg></a></div><div class="file on-p">
+<p class="os-file on-p" data-live="dastarkhan-pos" hidden>Google Play ندارید؟ <a href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-POS.apk" rel="noopener noreferrer">فایل را دانلود کنید</a></p><p class="fname"><bdi>Dastarkhan-POS.apk</bdi> <span class="fsize">۵۶۱ کیلوبایت</span></p>
 <details class="sha-more"><summary>نمایش کد بررسی (SHA-256)</summary><p class="sha"><span class="sha-k">SHA-256</span><code dir="ltr">6c36a98075813950037eeeb6f604c3e4bfd84108acd17fc487ef91faaa4a8203</code><button type="button" class="copy" data-copy="6c36a98075813950037eeeb6f604c3e4bfd84108acd17fc487ef91faaa4a8203" data-done="کاپی شد"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><span>کاپی</span></button></p></details>
 </div></div></li></ul>
+<p class="os-note on-p">صندوق اصلی روی کمپیوتر ویندوز یا مک کار می‌کند. آن را در کمپیوتر از <bdi>hamsoo.tech</bdi> دانلود کنید.</p>
 
 <p class="sha-help"><a href="https://github.com/hamsoo350/dastarkhan-download/releases/latest/download/Dastarkhan-Guide.pdf" rel="noopener noreferrer">راهنمای نصب (PDF)</a></p>
-<details class="how experts"><summary><span>برای متخصصان: بررسی فایل و همهٔ نسخه‌ها</span></summary><div class="experts-in"><p>بررسی در ویندوز: <bdi>certutil -hashfile</bdi> &lt;فایل&gt; <bdi>SHA256</bdi>. در مک: <bdi>shasum -a 256</bdi> &lt;فایل&gt;.</p><p><a href="https://github.com/hamsoo350/dastarkhan-download/releases" rel="noopener noreferrer">همهٔ نسخه‌ها و اثر انگشت‌ها</a></p></div></details>
+<details class="how experts on-c"><summary><span>برای متخصصان: بررسی فایل و همهٔ نسخه‌ها</span></summary><div class="experts-in"><p>بررسی در ویندوز: <bdi>certutil -hashfile</bdi> &lt;فایل&gt; <bdi>SHA256</bdi>. در مک: <bdi>shasum -a 256</bdi> &lt;فایل&gt;.</p><p><a href="https://github.com/hamsoo350/dastarkhan-download/releases" rel="noopener noreferrer">همهٔ نسخه‌ها و اثر انگشت‌ها</a></p></div></details>
 </div>
 </section>
 <section class="sec mist trial">
@@ -151,15 +149,15 @@
 <section class="sec mist install" id="install">
 <div class="wrap">
 <h2 class="h2">نصب، قدم به قدم</h2>
-<div class="hows"><details class="how" data-os="windows">
+<div class="hows"><details class="how on-c" data-os="windows">
 <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg><span>ویندوز</span></summary>
 <div class="how-in"><ol><li>فایل <bdi>Dastarkhan-Setup.exe</bdi> را دانلود کنید.</li><li>روی فایل دو بار کلیک کنید.</li><li>اگر پیام «<bdi>Windows protected your PC</bdi>» آمد: «<bdi>More info</bdi>» و بعد «<bdi>Run anyway</bdi>».</li><li>نصب را تمام کنید و دسترخوان را باز کنید.</li><li>در شروع اول یک بار به انترنت وصل شوید. بعد از آن بدون انترنت کار می‌کند.</li><li>اگر ویندوز دربارهٔ فایروال پرسید: «<bdi>Private networks</bdi>» را اجازه دهید.</li><li>اگر تبلت سفید می‌ماند: تنظیمات ← دستگاه‌ها و منوی QR ← «اجازه دادن».</li></ol><p class="note">این پیام به این خاطر است که برنامه جدید است – خطری ندارد.</p></div>
-</details><details class="how" data-os="mac">
+</details><details class="how on-c" data-os="mac">
 <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span>مک</span></summary>
 <div class="how-in"><ol><li>فایل <bdi>dmg</bdi> مناسب را دانلود و باز کنید.</li><li>دسترخوان را به پوشهٔ <bdi>Applications</bdi> بکشید.</li><li>بار اول: روی برنامه کلیک راست و «<bdi>Open</bdi>» را بزنید.</li><li>اگر باز نشد: <bdi>System Settings</bdi> → <bdi>Privacy &amp; Security</bdi> → «<bdi>Open Anyway</bdi>».</li></ol><p class="note">برنامه هنوز از طرف اپل امضا نشده، به همین خاطر این مرحله لازم است.</p></div>
 </details>
-<details class="how" data-os="android">
-<summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span>اندروید</span></summary>
+<details class="how on-p" data-os="android">
+<summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span>اندروید</span><span data-live="dastarkhan-pos" hidden>(بدون Google Play)</span></summary>
 <div class="how-in"><ol><li>فایل <bdi>Dastarkhan-POS.apk</bdi> را روی تبلت دانلود کنید.</li><li>فایل را باز کنید.</li><li>اگر پرسید، «نصب از منابع ناشناخته» را برای مرورگر اجازه دهید.</li><li>«نصب» را بزنید و برنامه را باز کنید.</li><li>در کمپیوتر اصلی: تنظیمات ← دستگاه‌ها و منوی QR ← وصل کردن دستگاه جدید. در اپ «اسکن کود QR» را بزنید و QR را اسکن کنید.</li></ol></div>
 </details></div>
 <aside class="privacy"><h3>معلومات شما</h3><p>همهٔ معلومات رستورانت – سفارش‌ها، قیمت‌ها، مهمانان و مشتریان – فقط روی کمپیوتر اصلی در رستورانت شما ذخیره می‌شود. دسترخوان برای کار روزانه انترنت نمی‌خواهد. فقط در شروع اول، نصب نو یک بار از سرور دسترخوان شروع دورهٔ آزمایشی را می‌پرسد: فقط یک کود رمزی کمپیوتر، شناسه نصب و وقت شروع فرستاده می‌شود. فقط اگر بخش اختیاری «سفارش آنلاین» را روشن کنید، کمپیوتر اصلی مینو، قیمت‌ها، اتاق‌های آزاد یا روزهای آزاد تالار را به سرور دسترخوان می‌فرستد و سفارش‌ها را از آن می‌گیرد.</p></aside>
@@ -185,17 +183,12 @@
 <div class="dl-note-tx"><strong>دانلود شروع شد</strong><p>فایل در پوشهٔ «<bdi>Downloads</bdi>» ذخیره می‌شود. وقتی تمام شد، آن را باز کنید.</p><a href="#install">قدم‌های نصب</a></div>
 <button type="button" class="dl-note-x" aria-label="بستن" title="بستن"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
-<dialog class="qr-dlg" data-qr-dlg aria-labelledby="qr-h"><div class="qr-in">
+<dialog class="qr-dlg" data-qr-dlg aria-labelledby="qr-h" data-code="کد QR" data-play="کد را با کمرهٔ موبایل اسکن کنید. اپ مستقیم در Google Play باز می‌شود." data-appstore="کد را با کمرهٔ آیفون اسکن کنید. اپ مستقیم در App Store باز می‌شود." data-page="کد را با کمرهٔ یک موبایل اندروید اسکن کنید. صفحهٔ دانلود اپ باز می‌شود." data-site="کد را با کمرهٔ آیفون اسکن کنید."><div class="qr-in">
 <button type="button" class="qr-x" data-qr-x aria-label="بستن" title="بستن"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<h3 id="qr-h">با موبایل دانلود کنید</h3>
-<img class="qr-img" data-qr-img width="240" height="240" alt="کد QR برای گوگل پلی">
-<p data-qr-pc>این کد را با کمرهٔ موبایل خود اسکن کنید – گوگل پلی باز می‌شود.</p>
-<p data-qr-ios hidden>این اپ فعلاً برای موبایل‌های اندروید در گوگل پلی است.</p>
-</div></dialog>
-<dialog class="qr-dlg" data-pc-dlg aria-labelledby="pc-h"><div class="qr-in">
-<button type="button" class="qr-x" data-pc-x aria-label="بستن" title="بستن"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<h3 id="pc-h">برای کمپیوتر</h3>
-<p>این برنامه روی کمپیوتر ویندوز یا مک کار می‌کند، نه روی موبایل. hamsoo.tech را در کمپیوتر باز کنید و برنامه را آنجا دانلود کنید.</p>
+<h3 id="qr-h" data-qr-h>با موبایل دانلود کنید</h3>
+<div class="qr-code" data-qr-code role="img" aria-label="کد QR" hidden></div>
+<p data-qr-tx></p>
+<p class="qr-or" data-qr-or hidden>بدون اسکن: <bdi>hamsoo.tech</bdi> را در موبایل باز کنید.</p>
 </div></dialog>
 </main>
 <footer class="foot">
@@ -216,6 +209,8 @@
 <nav class="foot-lang" aria-label="زبان"><ul><li><a href="../" hreflang="fa-AF" lang="fa-AF" data-lang="fa" aria-current="true"><bdi>دری</bdi></a></li><li><a href="../ps/" hreflang="ps-AF" lang="ps-AF" data-lang="ps"><bdi>پښتو</bdi></a></li><li><a href="../en/" hreflang="en" lang="en" data-lang="en"><bdi>English</bdi></a></li><li><a href="../de/" hreflang="de" lang="de" data-lang="de"><bdi>Deutsch</bdi></a></li></ul></nav>
 </div>
 </footer>
-<script src="../assets/site.js?v=20261222a" defer></script>
+<script src="../assets/apps.js?v=20261229b" defer></script>
+<script src="../assets/qr.js?v=20261229b" defer></script>
+<script src="../assets/site.js?v=20261229b" defer></script>
 </body>
 </html>

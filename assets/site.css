@@ -275,10 +275,7 @@ code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; 
 .prod .btn.primary { background: var(--p); box-shadow: 0 16px 28px -18px var(--p); }
 .prod .btn.ghost { background: rgba(255, 255, 255, 0.78); color: inherit; }
 @media (hover: hover) and (pointer: fine) { .prod .btn.primary:hover { background: var(--p-deep); } .prod .btn.ghost:hover { background: #fff; } }
-.plats { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 0.88rem; }
-.plats li { display: inline-flex; align-items: center; gap: 6px; }
-.plats .ic { width: 18px; height: 18px; }
-.prod .plats, .prod .ver { color: var(--p-muted); }
+.prod .ver, .prod .os-note { color: var(--p-muted); }
 .prod-foot .ver { flex-basis: 100%; }
 .prod-devs { position: relative; flex: 1 1 400px; min-width: 0; min-height: 480px; }
 .dev-tab, .dev-ph { position: absolute; background: var(--bezel); transition: transform 1.3s var(--ease-out); }
@@ -634,8 +631,6 @@ details.how[open]::details-content { block-size: auto; }
 .qr-dlg::backdrop { background: rgba(5, 25, 43, 0.6); }
 .qr-in { position: relative; padding: 26px 24px 22px; text-align: center; }
 .qr-in h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.6; margin-block-end: 12px; padding-inline: 28px; }
-.qr-img { display: block; width: 220px; height: 220px; margin: 0 auto 12px; border: 1px solid var(--rule); border-radius: 10px; image-rendering: pixelated; }
-.qr-img[hidden] { display: none; }
 .qr-in p { color: var(--muted); font-size: 0.95rem; }
 .qr-x { position: absolute; top: 10px; inset-inline-end: 10px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
 .qr-x:hover { background: var(--mist); }
@@ -679,3 +674,53 @@ body.p-dk .num, body.p-dk .for-you { background: var(--dk); }
 body.p-kb .btn.is-soon, body.p-dk .btn.is-soon { background: var(--mist); color: var(--muted); box-shadow: none; }
 /* second choice on a product page: white on the tinted rows */
 .rows .btn.ghost { background: #fff; color: var(--ink); }
+
+/* Devices as tiles to press. A computer sees all four: Windows and Mac load the program, Android and iPhone show a QR
+   code for the phone. A phone or tablet sees only Android and iPhone and goes straight to the store.
+   .on-c is only for computers, .on-p only for phones; without scripts everything stays visible. */
+.on-phone .on-c, .on-pc .on-p { display: none; }
+.oses { display: flex; flex-wrap: wrap; gap: 10px; }
+.os { position: relative; flex: 0 1 112px; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 96px; min-height: 108px; padding: 14px 8px 11px; border-radius: 24px; background: #fff; color: inherit; text-align: center; text-decoration: none; box-shadow: 0 14px 26px -20px rgba(13, 56, 87, 0.5); transition: background-color 0.35s ease, box-shadow 0.45s ease, transform 0.6s var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.os .ic { width: 36px; height: 36px; margin-block-end: 3px; stroke-width: 1.4; color: var(--p, var(--accent, var(--navy))); }
+.os b { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.os small { color: var(--p-muted, var(--muted)); font-size: 0.8rem; line-height: 1.5; }
+.os.is-yours { background: var(--p, var(--navy)); color: #fff; box-shadow: 0 16px 28px -16px var(--p, var(--navy)); }
+.os.is-yours .ic, .os.is-yours small { color: inherit; }
+.os .os-qr { display: none; position: absolute; inset-block-start: 9px; inset-inline-end: 9px; width: 15px; height: 15px; margin: 0; opacity: 0.6; }
+.os.has-code .os-qr { display: block; }
+.os:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .os:hover { transform: translateY(-3px); } .os.is-yours:hover { background: var(--p-deep, var(--navy-hi)); } }
+body.p-kb { --p: var(--kb); --p-deep: var(--kb-deep); --p-muted: var(--kb-muted); }
+body.p-dk { --p: var(--dk); --p-deep: var(--dk-deep); --p-muted: var(--dk-muted); }
+.os-note { color: var(--muted); font-size: 0.92rem; line-height: 1.8; }
+[dir='ltr'] .os-note { line-height: 1.5; }
+.product-hero .os-note { color: var(--p-muted); }
+.oses + .os-note { margin-block-start: 12px; }
+.rows + .os-note { margin-block-start: 16px; }
+/* two apps of one program: the till and the app for its guests */
+.os-set + .os-set { margin-block-start: 6px; }
+.os-h { margin-block-end: 8px; font-size: 0.92rem; font-weight: 600; }
+.prod-foot > .oses, .prod-foot > .os-set, .prod-foot > .os-note { flex-basis: 100%; }
+.prod-foot > .actions { margin-block-start: 4px; }
+.prod-foot > .os-note { margin-block-start: -4px; }
+.prod-foot .ver { flex-basis: auto; }
+.os-file { flex-basis: 100%; font-size: 0.95rem; }
+.os-file a { font-weight: 600; }
+.how summary [data-live] { color: var(--muted); font-weight: 400; }
+.hero-side .oses { margin-block-start: 24px; }
+.guest-dl .oses { flex-basis: 100%; margin-block: 6px; }
+@media (max-width: 860px) { .guest-dl .os-file { text-align: center; } }
+.on-phone .oses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 25rem; }
+.on-phone .os { min-height: 126px; }
+.on-phone .os .ic { width: 46px; height: 46px; stroke-width: 1.3; }
+.on-phone .os .os-qr { display: none; }
+.on-phone .os b { font-size: 1.08rem; }
+
+/* the window with the QR code */
+.qr-code { width: 256px; margin: 4px auto 16px; padding: 4px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--rule); }
+.qr-code[hidden] { display: none; }
+.qr-code svg { display: block; width: 100%; height: auto; }
+.qr-code path { fill: #0b2236; }
+.qr-in .qr-or { margin-block-start: 10px; padding-block-start: 10px; border-block-start: 1px solid var(--rule); font-size: 0.88rem; }
+.qr-in .btn { margin-block-start: 16px; }
+.qr-in .btn[hidden] { display: none; }

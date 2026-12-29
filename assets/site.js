@@ -26,6 +26,9 @@
       var link = e.target.closest && e.target.closest('a[href]');
       if (e.defaultPrevented || !link || !/\/releases\/(latest\/)?download\//.test(link.getAttribute('href'))) return;
       clearTimeout(noteTimer);
+      var way = link.getAttribute('data-steps'), more = note.querySelector('a');
+      if (way) more.setAttribute('href', way);
+      more.hidden = way === '';
       note.hidden = false;
       requestAnimationFrame(function () { note.classList.add('show'); });
       noteTimer = setTimeout(hideNote, 12000);
@@ -49,61 +52,71 @@
     });
   }
 
-  // The download button points at the file for this device.
-  var ua = navigator.userAgent;
-  var os = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? null : /Macintosh|Mac OS X/i.test(ua) ? 'mac' : /Windows/i.test(ua) ? 'windows' : null;
-  if (os) {
-    document.querySelectorAll('[data-dl]').forEach(function (b) {
-      var href = b.getAttribute('data-href-' + os);
-      var label = b.getAttribute('data-label-' + os);
-      if (!href || !/^https:\/\/(github\.com\/|play\.google\.com\/store\/apps\/details\?id=[a-z][a-z0-9_.]*$)/.test(href)) return;
-      if (b.getAttribute('href').charAt(0) === '#') b.setAttribute('href', href);
-      else if (!document.getElementById('download')) b.setAttribute('href', href);
-      var span = b.querySelector('span');
-      if (span && label) span.textContent = label;
-    });
-    var row = document.querySelector('.row[data-os="' + os + '"]');
-    if (row) row.classList.add('is-yours');
+  // Devices. A computer offers Windows and Mac; its Android and iPhone buttons open a window with a QR code for the phone.
+  // A phone or tablet offers only Android and iPhone and goes straight to the store. head.js has already told the two
+  // apart; which app is in which store stands in apps.js, the one place to change.
+  var sys = root.getAttribute('data-sys');
+  var onPhone = root.classList.contains('on-phone');
+  var STORES = {
+    android: { key: 'play', name: 'Google Play', ok: /^https:\/\/play\.google\.com\/store\/apps\/details\?id=[A-Za-z][\w.]+(?:&[\w=&-]*)?$/ },
+    iphone: { key: 'appstore', name: 'App Store', ok: /^https:\/\/apps\.apple\.com\/(?:[a-z]{2}\/)?app\/(?:[^\/?#]+\/)?id\d+(?:\?[\w=&%.-]*)?$/ }
+  };
+  var storeLink = function (app, os) {
+    var link = ((window.hamsooApps || {})[app] || {})[STORES[os].key] || '';
+    if (link && !STORES[os].ok.test(link)) { console.warn('apps.js: this is not an address in ' + STORES[os].name + ': ' + link); return ''; }
+    return link;
+  };
+
+  // The visitor's own device stands out.
+  document.querySelectorAll('.os[data-os="' + sys + '"], .row[data-os="' + sys + '"]').forEach(function (el) { el.classList.add('is-yours'); });
+  // Once an app is in Google Play, its file stays for devices without the store (Sunmi, Huawei): a line says so.
+  document.querySelectorAll('[data-live]').forEach(function (el) { el.hidden = !storeLink(el.getAttribute('data-live'), 'android'); });
+  // The steps on a phone: Android sees its own, already open as long as they are the only way. Without any, the heading goes, too.
+  var steps = document.querySelector('.hows');
+  if (onPhone && steps) {
+    var mine = sys === 'android' ? steps.querySelector('.how[data-os="android"]') : null;
+    if (mine) mine.open = !mine.querySelector('[data-live]:not([hidden])');
+    else {
+      steps.parentNode.removeChild(steps.previousElementSibling);
+      steps.parentNode.removeChild(steps);
+    }
   }
 
-  // On a phone or tablet the Windows and Mac files are of no use (they cannot run there, and a 200 MB download is
-  // lost). Their buttons then open a short note instead: download it on the computer. The PDF guides still open.
-  var pcDlg = document.querySelector('[data-pc-dlg]');
-  var touchOnly = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  if (pcDlg && touchOnly && typeof pcDlg.showModal === 'function') {
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href]');
-      if (!a || !/^https:\/\/github\.com\/[^?#]+\/releases\/[^?#]*download\/[^?#]+\.(exe|dmg|zip)$/i.test(a.getAttribute('href'))) return;
+  var win = document.querySelector('[data-qr-dlg]');
+  document.querySelectorAll('a[data-app]').forEach(function (a) {
+    var os = a.getAttribute('data-os');
+    var link = storeLink(a.getAttribute('data-app'), os);
+    var page = os === 'android' ? a.getAttribute('data-page') : '';   // until the app is in the store
+    var site = link ? '' : a.getAttribute('data-site');               // what an iPhone can open until then
+    var line = a.querySelector('small');
+    if (link) a.setAttribute('href', link);
+    if (link && onPhone) line.textContent = STORES[os].name;
+    a.classList.toggle('is-soon', !link && !page);
+
+    // straight to the store, or to the file on an Android phone; everything else needs the window
+    if (!win || typeof win.showModal !== 'function' || (onPhone && (link || (page && sys === 'android')))) return;
+    var target = link || page || (onPhone ? '' : site);
+    if (target && !onPhone && (link || page)) line.textContent = win.getAttribute('data-code');
+    a.classList.toggle('has-code', !!target);
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.addEventListener('click', function (e) {
       e.preventDefault();
-      pcDlg.showModal();
-    }, true);
-    pcDlg.querySelector('[data-pc-x]').addEventListener('click', function () { pcDlg.close(); });
-    pcDlg.addEventListener('click', function (e) { if (e.target === pcDlg) pcDlg.close(); });
-  }
-
-  // Google Play: on an Android device the button opens the store; on a computer it shows a QR code to scan with
-  // the phone; on an iPhone or iPad a note that the app is for Android. Without this script the link opens the
-  // store page in the browser.
-  var qr = document.querySelector('[data-qr-dlg]');
-  if (qr && typeof qr.showModal === 'function') {
-    var android = /Android/i.test(ua);
-    var apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-    var qrImg = qr.querySelector('[data-qr-img]');
-    document.querySelectorAll('a[data-play]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        if (android) return;
-        e.preventDefault();
-        var code = a.getAttribute('data-qr') || '';
-        qrImg.hidden = apple;
-        qr.querySelector('[data-qr-pc]').hidden = apple;
-        qr.querySelector('[data-qr-ios]').hidden = !apple;
-        if (!apple && /^[a-z0-9./-]+\.svg$/.test(code)) qrImg.src = code;
-        qr.showModal();
-      });
+      var svg = target && window.hamsooQr ? window.hamsooQr(target) : null;
+      var box = win.querySelector('[data-qr-code]'), go = win.querySelector('[data-qr-go]');
+      box.textContent = '';
+      if (svg) box.appendChild(svg);
+      box.hidden = !svg;
+      win.querySelector('[data-qr-h]').textContent = a.getAttribute('data-title');
+      win.querySelector('[data-qr-tx]').textContent = link || page ? win.getAttribute('data-' + (link ? STORES[os].key : 'page')) : a.getAttribute('data-soon');
+      win.querySelector('[data-qr-or]').hidden = !svg || onPhone || !(link || page);
+      if (go) go.hidden = !(site && onPhone);
+      win.showModal();
     });
-    qr.querySelector('[data-qr-x]').addEventListener('click', function () { qr.close(); });
+  });
+  if (win) {
+    win.querySelector('[data-qr-x]').addEventListener('click', function () { win.close(); });
     // a click on the dark area around the window closes it
-    qr.addEventListener('click', function (e) { if (e.target === qr) qr.close(); });
+    win.addEventListener('click', function (e) { if (e.target === win) win.close(); });
   }
 
   // Copy a fingerprint.
