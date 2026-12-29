@@ -41,6 +41,13 @@
   --dk-line: #fda58f;
   --dk-ink: #451a0e;
   --dk-muted: #7a4030;
+  /* Abad Bazar, the marketplace: sand and slate, like its own website */
+  --ab: #24282b;
+  --ab-deep: #0f1214;
+  --ab-tint: #f7f0df;
+  --ab-line: #dfc98f;
+  --ab-ink: #24282b;
+  --ab-muted: #655a42;
   --font: 'Instrument Sans', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
   --wrap: 1240px;
   --gut: clamp(18px, 4vw, 40px);
@@ -191,6 +198,9 @@ code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; 
 .hero-phone .scr { border-radius: 27px; }
 .scr { overflow: hidden; }
 .scr img { display: block; width: 100%; height: auto; }
+/* the marketplace stands beside the first phone, a little behind it */
+.hero-phone.next { z-index: 1; inset-inline-start: calc(clamp(150px, 14vw, 192px) - 34px); inset-block-end: -18px; width: clamp(132px, 12.2vw, 168px); border-radius: 30px; }
+.hero-phone.next .scr { border-radius: 23px; }
 /* pictures are there at once and only settle into place: nothing waits behind an animation */
 @keyframes settle { from { transform: translateY(16px); } }
 @media (max-width: 900px) {
@@ -200,9 +210,11 @@ code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; 
   .screen { position: relative; inset: auto; width: 122%; }
   .hero-phone { width: 30%; inset-inline-start: -4px; inset-block-end: 0; padding: 5px; border-radius: 22px; }
   .hero-phone .scr { border-radius: 17px; }
+  .hero-phone.next { width: 26%; inset-inline-start: 27%; inset-block-end: 14px; border-radius: 20px; }
+  .hero-phone.next .scr { border-radius: 15px; }
 }
 
-/* what both programs bring: six short facts on one soft surface */
+/* the three programs and what they share: six short facts on one soft surface */
 .facts-band { padding-block-end: clamp(8px, 2vw, 16px); }
 .facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; padding: clamp(10px, 1.4vw, 18px) clamp(6px, 1.2vw, 16px); background: var(--mist); border-radius: var(--r-room); }
 .facts > div { padding: 14px 18px 16px; }
@@ -246,6 +258,8 @@ code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; 
 .prods { display: grid; gap: clamp(14px, 2vw, 24px); margin-block-start: clamp(28px, 4vw, 44px); }
 .prod { display: flex; flex-wrap: wrap; border-radius: var(--r-room); overflow: hidden; background: var(--kb-tint); color: var(--kb-ink); --p: var(--kb); --p-deep: var(--kb-deep); --p-line: var(--kb-line); --p-muted: var(--kb-muted); }
 .prod.dk { flex-direction: row-reverse; background: var(--dk-tint); color: var(--dk-ink); --p: var(--dk); --p-deep: var(--dk-deep); --p-line: var(--dk-line); --p-muted: var(--dk-muted); }
+.prod.ab { background: var(--ab-tint); color: var(--ab-ink); --p: var(--ab); --p-deep: var(--ab-deep); --p-line: var(--ab-line); --p-muted: var(--ab-muted); }
+.prod.ab .ver a { color: inherit; font-weight: 500; }
 .prod-tx { flex: 1 1 440px; min-width: 0; padding: clamp(28px, 5vw, 60px) clamp(24px, 4.6vw, 56px); }
 .prod-head h3 { font-size: clamp(1.8rem, 1.35rem + 1.3vw, 2.3rem); font-weight: 600; line-height: 1.5; }
 [dir='ltr'] .prod-head h3 { line-height: 1.12; letter-spacing: -0.02em; }
