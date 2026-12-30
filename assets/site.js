@@ -13,6 +13,7 @@
   // After a download link is pressed: a short note says the file is on its way, and where the steps are.
   var note = document.querySelector('[data-dl-note]');
   var noteTimer = 0;
+  var inApp = /Android/i.test(navigator.userAgent) && /; wv\)|FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|Line\//i.test(navigator.userAgent);
   function hideNote() {
     if (!note) return;
     note.classList.remove('show');
@@ -26,12 +27,29 @@
       var link = e.target.closest && e.target.closest('a[href]');
       if (e.defaultPrevented || !link || !/\/releases\/(latest\/)?download\//.test(link.getAttribute('href'))) return;
       clearTimeout(noteTimer);
+      // The window of another app (Facebook, Instagram, TikTok …) cannot save files: nothing would happen. Say so, and
+      // offer to open the page in Chrome.
+      if (inApp && note.hasAttribute('data-in-h')) {
+        e.preventDefault();
+        note.querySelector('.dl-note-ic').style.display = 'none';
+        note.querySelector('strong').textContent = note.getAttribute('data-in-h');
+        note.querySelector('p').textContent = note.getAttribute('data-in-p');
+        var go = note.querySelector('a');
+        go.textContent = note.getAttribute('data-in-a');
+        go.setAttribute('href', 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end');
+        note.hidden = false;
+        requestAnimationFrame(function () { note.classList.add('show'); });
+        return;
+      }
+      // Windows checks a new program for minutes, and the browser says little about it
+      var win = note.querySelector('[data-dl-win]'), exe = /\.exe$/.test(link.getAttribute('href'));
+      if (win) win.hidden = !exe;
       var way = link.getAttribute('data-steps'), more = note.querySelector('a');
       if (way) more.setAttribute('href', way);
       more.hidden = way === '';
       note.hidden = false;
       requestAnimationFrame(function () { note.classList.add('show'); });
-      noteTimer = setTimeout(hideNote, 12000);
+      noteTimer = setTimeout(hideNote, win && exe ? 45000 : 12000);
     });
   }
 
