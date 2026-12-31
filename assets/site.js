@@ -14,6 +14,17 @@
   var note = document.querySelector('[data-dl-note]');
   var noteTimer = 0;
   var inApp = /Android/i.test(navigator.userAgent) && /; wv\)|FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|Line\//i.test(navigator.userAgent);
+  var started = {};   // Windows files that are on their way, by address
+  var texts = note ? { h: note.querySelector('strong').textContent, p: note.querySelector('p').textContent, a: note.querySelector('a').textContent, href: note.querySelector('a').getAttribute('href'), way: null } : null;
+  // The size as it stands beside the file on this page; the start page does not name it.
+  function sizeOf(href) {
+    var size = '';
+    document.querySelectorAll('.fname').forEach(function (el) {
+      var b = el.querySelector('bdi'), s = el.querySelector('.fsize');
+      if (b && s && href.slice(-b.textContent.length) === b.textContent) size = s.textContent;
+    });
+    return size;
+  }
   function hideNote() {
     if (!note) return;
     note.classList.remove('show');
@@ -42,14 +53,34 @@
         return;
       }
       // Windows checks a new program for minutes, and the browser says little about it
-      var win = note.querySelector('[data-dl-win]'), exe = /\.exe$/.test(link.getAttribute('href'));
-      if (win) win.hidden = !exe;
-      var way = link.getAttribute('data-steps'), more = note.querySelector('a');
-      if (way) more.setAttribute('href', way);
-      more.hidden = way === '';
+      var href = link.getAttribute('href'), more = note.querySelector('a');
+      var win = note.querySelector('[data-dl-win]'), exe = /\.exe$/.test(href), head = note.querySelector('strong'), text = note.querySelector('p');
+      // A second click starts a second download beside the first, and both take twice as long: say that it is on its way.
+      var again = exe && note.hasAttribute('data-again-h') && link !== more && Date.now() - (started[href] || 0) < 3600000;
+      if (win) win.hidden = !exe || again;
+      if (again) {
+        e.preventDefault();
+        head.textContent = note.getAttribute('data-again-h');
+        text.textContent = note.getAttribute('data-again-p');
+        more.textContent = note.getAttribute('data-again-a');
+        more.setAttribute('href', href);
+        more.hidden = false;
+      } else {
+        if (exe) started[href] = Date.now();
+        var size = exe ? sizeOf(href) : '';
+        head.textContent = size && note.hasAttribute('data-win-h') ? note.getAttribute('data-win-h').replace('{mb}', size) : texts.h;
+        text.textContent = texts.p;
+        if (link !== more) texts.way = link.getAttribute('data-steps');
+        // when the link of the note itself was pressed ("download again"), it is being followed right now: change it only afterwards
+        setTimeout(function () {
+          more.textContent = texts.a;
+          more.setAttribute('href', texts.way || texts.href);
+          more.hidden = texts.way === '';
+        }, 0);
+      }
       note.hidden = false;
       requestAnimationFrame(function () { note.classList.add('show'); });
-      noteTimer = setTimeout(hideNote, win && exe ? 45000 : 12000);
+      noteTimer = setTimeout(hideNote, win && exe ? 90000 : 12000);
     });
   }
 
